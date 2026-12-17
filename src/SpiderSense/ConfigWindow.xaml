@@ -1,0 +1,182 @@
+<Window x:Class="SpiderSense.ConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SpiderSense Configuration"
+        Width="480"
+        Height="570"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#0A0C19">
+    
+    <Window.Resources>
+        <Style x:Key="HeaderStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FF3C3C"/>
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#969AB4"/>
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        
+        <Style x:Key="ControlStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#141828"/>
+            <Setter Property="Foreground" Value="#DCE0F0"/>
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="BorderBrush" Value="#2A2E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#1A1E30"/>
+            <Setter Property="Foreground" Value="#DCE0F0"/>
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderBrush" Value="#3A3E52"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        
+        <Style x:Key="ToggleStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#DCE0F0"/>
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="IsChecked" Value="True"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Style="{StaticResource HeaderStyle}" Text="SPIDERSENSE"/>
+        
+        <!-- Separator -->
+        <Rectangle Grid.Row="1" Height="1" Fill="#2A2E42"/>
+        
+        <!-- Idle Timeout -->
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource LabelStyle}" Text="IDLE TIMEOUT"/>
+            <ComboBox Grid.Column="1" x:Name="TimeoutComboBox" Style="{StaticResource ControlStyle}">
+                <ComboBoxItem Content="1 minute" Tag="1"/>
+                <ComboBoxItem Content="2 minutes" Tag="2"/>
+                <ComboBoxItem Content="3 minutes" Tag="3"/>
+                <ComboBoxItem Content="5 minutes" Tag="5" IsSelected="True"/>
+                <ComboBoxItem Content="10 minutes" Tag="10"/>
+                <ComboBoxItem Content="15 minutes" Tag="15"/>
+                <ComboBoxItem Content="30 minutes" Tag="30"/>
+            </ComboBox>
+        </Grid>
+        
+        <!-- Theme -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource LabelStyle}" Text="THEME"/>
+            <ComboBox Grid.Column="1" x:Name="ThemeComboBox" Style="{StaticResource ControlStyle}">
+                <ComboBoxItem Content="Spider-Sense" IsSelected="True"/>
+                <ComboBoxItem Content="Dark HUD"/>
+                <ComboBoxItem Content="Minimal Web"/>
+            </ComboBox>
+        </Grid>
+        
+        <!-- Animation -->
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource LabelStyle}" Text="ANIMATION"/>
+            <ComboBox Grid.Column="1" x:Name="AnimationComboBox" Style="{StaticResource ControlStyle}">
+                <ComboBoxItem Content="Low"/>
+                <ComboBoxItem Content="Medium" IsSelected="True"/>
+                <ComboBoxItem Content="High"/>
+            </ComboBox>
+        </Grid>
+        
+        <!-- Multi-monitor -->
+        <Grid Grid.Row="5" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Style="{StaticResource LabelStyle}" Text="MULTI-MONITOR"/>
+            <ComboBox Grid.Column="1" x:Name="MultiMonitorComboBox" Style="{StaticResource ControlStyle}">
+                <ComboBoxItem Content="Same animation on all" IsSelected="True"/>
+                <ComboBoxItem Content="Independent per monitor"/>
+            </ComboBox>
+        </Grid>
+        
+        <!-- Toggles -->
+        <StackPanel Grid.Row="6" Margin="0,20,0,0">
+            <CheckBox x:Name="SpiderEventsToggle" Style="{StaticResource ToggleStyle}" 
+                      Content="Spider Events" IsChecked="True" Margin="0,0,0,8"/>
+            <CheckBox x:Name="WebEffectsToggle" Style="{StaticResource ToggleStyle}" 
+                      Content="Web Effects" IsChecked="True" Margin="0,0,0,8"/>
+            <CheckBox x:Name="HudToggle" Style="{StaticResource ToggleStyle}" 
+                      Content="HUD Display" IsChecked="True" Margin="0,0,0,8"/>
+            <CheckBox x:Name="SoundToggle" Style="{StaticResource ToggleStyle}" 
+                      Content="Sound (OFF by default)" IsChecked="False"/>
+        </StackPanel>
+        
+        <!-- Info -->
+        <TextBlock Grid.Row="7" Margin="0,16,0,0" Foreground="#6A6E82" 
+                   FontFamily="Consolas, Courier New" FontSize="9"
+                   Text="Screensaver activates after the idle timeout.
+Windows handles the timer. After install, you can also
+adjust this in Screen Saver Settings."
+                   TextWrapping="Wrap"/>
+        
+        <!-- Preview area -->
+        <Border Grid.Row="8" Margin="0,12,0,0" BorderBrush="#2A2E42" BorderThickness="1"
+                CornerRadius="4" Background="#080A14" Height="120">
+            <Grid>
+                <TextBlock Text="PREVIEW" Foreground="#3A3E52" FontFamily="Consolas, Courier New"
+                           FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+        
+        <!-- Separator -->
+        <Rectangle Grid.Row="10" Height="1" Fill="#2A2E42" Margin="0,12,0,0"/>
+        
+        <!-- Buttons -->
+        <StackPanel Grid.Row="11" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="TEST" x:Name="TestButton" Style="{StaticResource ButtonStyle}" 
+                    Margin="0,0,8,0" Click="OnTestClick"/>
+            <Button Content="SAVE" x:Name="SaveButton" Style="{StaticResource ButtonStyle}" 
+                    Click="OnSaveClick"/>
+        </StackPanel>
+        
+        <!-- Version -->
+        <TextBlock Grid.Row="12" Text="v1.0.0" Foreground="#3A3E52" 
+                   FontFamily="Consolas, Courier New" FontSize="9"
+                   HorizontalAlignment="Center"/>
+    </Grid>
+</Window>

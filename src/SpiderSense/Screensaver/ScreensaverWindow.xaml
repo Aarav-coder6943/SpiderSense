@@ -1,0 +1,14 @@
+<Window x:Class="SpiderSense.Screensaver.ScreensaverWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SpiderSense"
+        WindowStyle="None"
+        WindowState="Maximized"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Cursor="None"
+        Background="Black"
+        AllowsTransparency="False"
+        ShowActivated="True">
+</Window>

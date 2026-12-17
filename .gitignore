@@ -1,0 +1,13 @@
+﻿# .NET build output
+bin/
+obj/
+build/
+publish/
+*.user
+*.suo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
