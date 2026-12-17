@@ -4,6 +4,11 @@ A cinematic Spider-Man-inspired animated screensaver for Windows 10/11. Features
 
 ![Theme](https://img.shields.io/badge/Theme-Spider--Sense-red) ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue) ![Framework](https://img.shields.io/badge/Framework-.NET%208%20%2B%20WPF-purple)
 
+
+## Screenshots
+
+![SpiderSense - screensaver in demo mode](docs/screenshots/speider_saver.png)
+
 ## Features
 
 - **Dark City Skyline** - Animated nighttime city with parallax scrolling and illuminated windows
