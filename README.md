@@ -1,4 +1,4 @@
-# SpiderSense - Windows Animated Screensaver
+# SpiderSense — Windows Animated Screensaver
 
 A cinematic Spider-Man-inspired animated screensaver for Windows 10/11. Features a futuristic Spider-Sense / Parker workstation interface with dark nighttime city aesthetics, animated web effects, Spider-Man silhouette swinging, and a HUD overlay with real-time status displays.
 
